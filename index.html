@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Liturgia de las Horas</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=Roboto:wght@400;500&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=Source+Sans+3:wght@400;600;700&family=Roboto:wght@400;500&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
 <style>
 /* VOICE: sereno, reverente, de libro litúrgico; claro y didáctico.
    IDEA: un breviario abierto: texto negro con rúbricas en rojo y cintas de colores como pestañas.
@@ -26,6 +26,46 @@ p{margin:0 0 1em;max-width:68ch}a{color:var(--red)}
 <body>
 
 <style>
+.util{background:var(--band);color:#f6e3e5;font:600 13px/1 "Source Sans 3",Arial,sans-serif}
+.util .wrap{display:flex;justify-content:flex-end;align-items:center;flex-wrap:wrap;gap:4px 22px;padding:9px max(5vw,16px)}
+.util a{color:#f6e3e5;text-decoration:none;letter-spacing:.03em;padding:4px 0;display:inline-flex;align-items:center;gap:6px}
+.util a:hover{color:#f2c96a}
+.util svg{width:15px;height:15px;fill:currentColor}
+.tabs{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:3px solid var(--red);box-shadow:0 2px 8px rgba(58,58,58,.08)}
+.tabs .bar{max-width:1240px;margin:0 auto;padding:0 max(5vw,16px);display:flex;align-items:center;gap:24px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;flex:none;padding:12px 0}
+.brand .mk{width:42px;height:42px;border-radius:50%;background:var(--red);display:grid;place-items:center;flex:none}
+.brand .wm{display:block;height:30px;width:auto;max-width:100%}
+.ft .brand .wm{height:34px;background:#f7f0e1;border-radius:6px;padding:8px 12px;box-sizing:content-box}
+.ft .brand small{margin-top:8px}
+.brand b{display:block;font:600 18px/1.1 Cinzel,serif;color:var(--red)}
+.brand small{display:block;margin-top:3px;font:600 11px/1.2 "Source Sans 3",Arial,sans-serif;color:var(--soft);letter-spacing:.12em;text-transform:uppercase}
+.tabs .wrap{display:flex;gap:2px;overflow-x:auto;margin-left:auto;scrollbar-width:none;max-width:none;padding:0}
+.tabs button{flex:none;font:700 14px/1 "Source Sans 3",Arial,sans-serif;letter-spacing:.05em;text-transform:uppercase;color:var(--ink);background:none;border:0;border-bottom:3px solid transparent;margin-bottom:-3px;padding:26px 11px 23px;min-height:68px;cursor:pointer}
+.tabs button:hover{color:var(--red)}
+.tabs button[aria-selected=true]{color:var(--red);border-bottom-color:var(--gold)}
+.tabs button:focus-visible{outline:2px solid var(--gold);outline-offset:-2px}
+[role=tabpanel][hidden]{display:none}
+.lead{font-size:20px;color:var(--soft);font-style:italic}
+@media(max-width:1180px){.tabs .bar{flex-direction:column;align-items:stretch;gap:0}.tabs .wrap{margin-left:0;border-top:1px solid var(--line)}.tabs button{padding:16px 11px 13px;min-height:48px}.brand{padding:10px 0}}
+@media(max-width:600px){.util .wrap{justify-content:center}}
+</style>
+<nav class="tabs" aria-label="Secciones">
+  <div class="bar">
+    <a class="brand" href="#historia"><span><img class="wm" src="icons/wordmark.webp" alt="Liturgia de las Horas" width="236" height="30"><small>La oración oficial de la Iglesia católica</small></span></a>
+    <div class="wrap" role="tablist">
+      <button role="tab" id="t-historia" aria-controls="historia" aria-selected="true">Historia</button>
+      <button role="tab" id="t-aplicaciones" aria-controls="aplicaciones" aria-selected="false">Aplicaciones</button>
+      <button role="tab" id="t-principales" aria-controls="principales" aria-selected="false">Horas principales</button>
+      <button role="tab" id="t-intermedias" aria-controls="intermedias" aria-selected="false">Horas intermedias</button>
+      <button role="tab" id="t-puertorico" aria-controls="puertorico" aria-selected="false">Propios de Puerto Rico</button>
+      <button role="tab" id="t-ordo" aria-controls="ordo" aria-selected="false">Ordo</button>
+      <button role="tab" id="t-plataforma" aria-controls="plataforma" aria-selected="false">Plataforma</button>
+    </div>
+  </div>
+</nav>
+
+<style>
 .hero{background:var(--bg);color:var(--ink);border-bottom:1px solid var(--line)}
 .hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(20px,4vw,56px);align-items:center}
 .hero h1{font-size:clamp(34px,5.4vw,56px);color:#000}
@@ -41,7 +81,6 @@ p{margin:0 0 1em;max-width:68ch}a{color:var(--red)}
 <header class="band hero">
   <div class="wrap">
     <div>
-      <div class="kick">Oficio Divino</div>
       <h1>La Liturgia de las Horas</h1>
       <p>La oración pública de la Iglesia que, a lo largo del día y de la noche, santifica el tiempo con salmos, cánticos, lecturas de la Escritura y preces. Es la oración que Cristo, unido a su Cuerpo, eleva al Padre.</p>
       <p>Toca una Hora del reloj para ir a su explicación.</p>
@@ -82,25 +121,18 @@ p{margin:0 0 1em;max-width:68ch}a{color:var(--red)}
 </header>
 
 <style>
-.tabs{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
-.tabs .wrap{display:flex;gap:6px;overflow-x:auto;padding:0 max(5vw,16px)}
-.tabs button{flex:none;font:600 15px/1 Cinzel,serif;color:var(--soft);background:none;border:0;border-bottom:4px solid transparent;padding:18px 14px 14px;min-height:52px;cursor:pointer}
-.tabs button[aria-selected=true]{color:var(--red);border-bottom-color:var(--red)}
-.tabs button:focus-visible{outline:2px solid var(--gold);outline-offset:-2px}
-[role=tabpanel][hidden]{display:none}
-.lead{font-size:20px;color:var(--soft);font-style:italic}
+.ann{background:var(--line);color:var(--ink);font:400 15px/1.4 "Source Sans 3",Arial,sans-serif}
+.ann .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;padding:12px max(5vw,16px)}
+.ann b{font-weight:700;color:var(--red);text-transform:uppercase;letter-spacing:.06em;font-size:13px}
+.ann a{font-weight:700;color:var(--red);text-decoration:none;margin-left:auto}
+.ann .cal{display:inline-flex;flex-direction:column;width:48px;border:1.5px solid var(--red);border-radius:6px;overflow:hidden;background:var(--card);text-align:center;flex:none}
+.ann .cal i{display:block;background:var(--red);color:#fff;font:700 10px/1.6 "Source Sans 3",Arial,sans-serif;font-style:normal;letter-spacing:.08em;text-transform:uppercase}
+.ann .cal em{display:block;font:600 21px/1.35 Cinzel,serif;font-style:normal;color:var(--red)}
+.ann .txt{display:flex;flex-direction:column;gap:2px}
+.ann .txt span{font-size:17px}
+.ann a:hover{text-decoration:underline}
 </style>
-<nav class="tabs" aria-label="Secciones">
-  <div class="wrap" role="tablist">
-    <button role="tab" id="t-historia" aria-controls="historia" aria-selected="true">Historia</button>
-    <button role="tab" id="t-aplicaciones" aria-controls="aplicaciones" aria-selected="false">Aplicaciones</button>
-    <button role="tab" id="t-principales" aria-controls="principales" aria-selected="false">Horas principales</button>
-    <button role="tab" id="t-intermedias" aria-controls="intermedias" aria-selected="false">Horas intermedias</button>
-    <button role="tab" id="t-puertorico" aria-controls="puertorico" aria-selected="false">Propios de Puerto Rico</button>
-    <button role="tab" id="t-ordo" aria-controls="ordo" aria-selected="false">Ordo</button>
-    <button role="tab" id="t-plataforma" aria-controls="plataforma" aria-selected="false">Plataforma</button>
-  </div>
-</nav>
+<div class="ann" id="ann" role="note" aria-live="polite" hidden><div class="wrap"><span class="cal" aria-hidden="true"><i id="ann-m"></i><em id="ann-d"></em></span><span class="txt"><b id="ann-k"></b><span id="ann-n"></span></span><a id="ann-a" href="#ordo">Ver en el Ordo →</a></div></div>
 
 <main>
 <style>
@@ -733,13 +765,42 @@ p{margin:0 0 1em;max-width:68ch}a{color:var(--red)}
 </main>
 
 <style>
-footer{background:var(--band);color:#f6e3e5;text-align:center}
-footer a{color:#f2c96a;font-weight:600}
-footer p{margin:.3em auto}
+.ft{background:var(--band);color:#f6e3e5;font-family:"Source Sans 3",Arial,sans-serif}
+.ft-q{text-align:center;font:600 clamp(24px,3.6vw,50px)/1.25 Cinzel,serif;color:#fff;padding:48px max(5vw,16px) 8px;margin:0 auto;max-width:1240px;text-wrap:balance}
+.ft-grid{display:grid;grid-template-columns:1.6fr repeat(3,minmax(0,1fr));gap:32px;padding:40px max(5vw,16px) 36px}
+.ft .brand{padding:0 0 12px}.ft .brand .mk{background:#f7f0e1}.ft .brand .mk path{fill:var(--red)}.ft .brand b{color:#fff}.ft .brand small{color:#e9c9cd}
+.ft h4{font:700 13px/1 "Source Sans 3",Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#f2c96a;margin:6px 0 16px}
+.ft ul{list-style:none;margin:0;padding:0}.ft li{margin:0 0 10px}
+.ft a{color:#fff;text-decoration:none}.ft a:hover{color:#f2c96a;text-decoration:underline}
+.ft p{font-size:15px;max-width:38ch;color:#f6e3e5}
+.ft .soc{display:flex;gap:10px;flex-wrap:wrap}
+.ft .soc a{width:42px;height:42px;border-radius:50%;border:1px solid rgba(255,255,255,.45);display:grid;place-items:center}
+.ft .soc a:hover{background:rgba(255,255,255,.12);text-decoration:none}
+.ft .soc svg{width:19px;height:19px;fill:#fff}
+.ft-legal{border-top:1px solid rgba(255,255,255,.2);font-size:13px;color:#e9c9cd}
+.ft-legal .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px 16px;padding:16px max(5vw,16px)}
+@media(max-width:860px){.ft-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.ft-grid{grid-template-columns:minmax(0,1fr)}}
 </style>
-<footer class="band">
-  <p style="font-family:Cinzel,serif;font-size:20px;color:#fff">«Dios mío, ven en mi auxilio. Señor, date prisa en socorrerme».</p>
-  <p>Sigue el podcast en Instagram: <a href="https://www.instagram.com/liturgiadelashoraspodcast/">@liturgiadelashoraspodcast</a></p>
+<footer class="ft">
+  <p class="ft-q">«Dios mío, ven en mi auxilio. Señor, date prisa en socorrerme».</p>
+  <div class="wrap ft-grid">
+    <div>
+      <a class="brand" href="#historia"><span><img class="wm" src="icons/wordmark.webp" alt="Liturgia de las Horas" width="268" height="34"><small>La oración oficial de la Iglesia católica</small></span></a>
+      <p>Un espacio para conocer y rezar la Liturgia de las Horas, la oración de la Iglesia, con los propios de Puerto Rico.</p>
+    </div>
+    <div><h4>Conocer</h4><ul><li><a href="#historia">Historia</a></li><li><a href="#principales">Horas principales</a></li><li><a href="#intermedias">Horas intermedias</a></li><li><a href="#aplicaciones">Aplicaciones</a></li></ul></div>
+    <div><h4>Rezar</h4><ul><li><a href="#puertorico">Propios de Puerto Rico</a></li><li><a href="#ordo">Ordo</a></li><li><a href="#plataforma">Podcast</a></li></ul></div>
+    <div><h4>Síguenos</h4>
+      <div class="soc">
+        <a href="https://www.instagram.com/liturgiadelashoraspodcast/" aria-label="Instagram"><svg viewBox="0 0 24 24"><path d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5Zm0 2a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3V7a3 3 0 0 0-3-3H7Zm5 3.5a4.5 4.5 0 1 1 0 9 4.5 4.5 0 0 1 0-9Zm0 2a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5ZM17.3 5.5a1.2 1.2 0 1 1 0 2.4 1.2 1.2 0 0 1 0-2.4Z"/></svg></a>
+        <a href="https://open.spotify.com/search/Liturgia%20de%20las%20Horas/podcasts" aria-label="Spotify"><svg viewBox="0 0 24 24"><path d="M12 1.5a10.5 10.5 0 1 0 0 21 10.5 10.5 0 0 0 0-21Zm4.8 15.2a.65.65 0 0 1-.9.2c-2.5-1.5-5.6-1.9-9.3-1a.65.65 0 1 1-.3-1.3c4-.9 7.5-.5 10.3 1.2.3.2.4.6.2.9Zm1.3-2.9a.8.8 0 0 1-1.1.3c-2.8-1.7-7.1-2.2-10.5-1.2a.8.8 0 1 1-.5-1.6c3.8-1.1 8.6-.6 11.8 1.4.4.2.5.7.3 1.1Zm.1-3c-3.4-2-8.9-2.2-12.1-1.2a1 1 0 1 1-.6-1.9c3.7-1.1 9.8-.9 13.7 1.4a1 1 0 0 1-1 1.7Z"/></svg></a>
+        <a href="https://www.youtube.com/results?search_query=Liturgia+de+las+Horas+podcast" aria-label="YouTube"><svg viewBox="0 0 24 24"><path d="M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.5 2.5 0 0 0 2.4 7.2C2 8.8 2 12 2 12s0 3.2.4 4.8a2.5 2.5 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8c.4-1.6.4-4.8.4-4.8s0-3.2-.4-4.8ZM10 15V9l5.2 3L10 15Z"/></svg></a>
+        <a href="https://podcasts.apple.com/us/search?term=Liturgia%20de%20las%20Horas" aria-label="Apple Podcasts"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round"><path d="M7.2 16.5a7 7 0 1 1 9.6 0"/><path d="M9.3 13.9a3.6 3.6 0 1 1 5.4 0"/><circle cx="12" cy="10.8" r="1.4" fill="#fff" stroke="none"/><path d="M12 13.6v6" stroke-width="2.4"/></svg></a>
+      </div>
+    </div>
+  </div>
+  <div class="ft-legal"><div class="wrap"><span>© 2026 Liturgia de las Horas Podcast</span><a href="https://www.instagram.com/liturgiadelashoraspodcast/">@liturgiadelashoraspodcast</a></div></div>
 </footer>
 
 <script>
@@ -750,11 +811,15 @@ footer p{margin:.3em auto}
     if(!ids.includes(id)) id='historia';
     tabs.forEach(t=>{const on=t.getAttribute('aria-controls')===id;t.setAttribute('aria-selected',on);t.tabIndex=on?0:-1;document.getElementById(t.getAttribute('aria-controls')).hidden=!on;if(on&&focus)t.focus()});
   }
+  function jump(id){
+    const el=document.getElementById(id),nav=document.querySelector('.tabs');
+    if(!el||el.hidden)return;
+    window.scrollTo({top:Math.max(0,el.getBoundingClientRect().top+window.scrollY-nav.offsetHeight),behavior:'smooth'});
+  }
   function go(id){
     if(location.hash!=='#'+id){try{history.replaceState(null,'','#'+id)}catch(e){location.hash=id}}
     show(id);
-    const nav=document.querySelector('.tabs');
-    window.scrollTo({top:nav.offsetTop,behavior:'smooth'});
+    jump(id);
   }
   tabs.forEach((t,i)=>{
     t.addEventListener('click',()=>go(t.getAttribute('aria-controls')));
@@ -765,7 +830,7 @@ footer p{margin:.3em auto}
     });
   });
   document.querySelectorAll('.dial a').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();go(a.getAttribute('href').slice(1))}));
-  window.addEventListener('hashchange',()=>show(location.hash.slice(1)));
+  window.addEventListener('hashchange',()=>{const id=location.hash.slice(1);show(id);if(ids.includes(id))requestAnimationFrame(()=>jump(id))});
   show(location.hash.slice(1));
 }
 </script>
@@ -1189,6 +1254,26 @@ $('gc-today').addEventListener('click',()=>{cur=Math.min(MAX,Math.max(MIN,now.ge
 $('gc-vm').addEventListener('click',()=>{view='m';render()});
 $('gc-va').addEventListener('click',()=>{view='a';render()});
 render();
+{
+  const want={S:1,F:1,M:1,m:1};
+  const d=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+  const end=new Date(2027,11,31);
+  let hit=null;
+  while(d<=end){const L=EV[key(d)];const e=L&&L.find(x=>want[x.r]&&!x.gen);if(e){hit={d:new Date(d),e};break}d.setDate(d.getDate()+1)}
+  const ann=$('ann');
+  if(hit){
+    const k=key(hit.d),tm=key(new Date(now.getFullYear(),now.getMonth(),now.getDate()+1));
+    let when=k===TODAY?'Hoy':k===tm?'Mañana':hit.d.toLocaleDateString('es',{weekday:'long',day:'numeric',month:'long'});
+    $('ann-m').textContent=hit.d.toLocaleDateString('es',{month:'short'}).replace('.','');
+    $('ann-d').textContent=hit.d.getDate();
+    $('ann-k').textContent=(k===TODAY||k===tm?'':'Próxima celebración · ')+when+' · '+RANK[hit.e.r];
+    $('ann-n').textContent=hit.e.name;
+    const a=$('ann-a');
+    if(/Divina Providencia/.test(hit.e.name)){a.href='#puertorico';a.textContent='Reza el Oficio →'}
+    else a.addEventListener('click',()=>{cur=hit.d.getFullYear()*12+hit.d.getMonth();view='m';render()});
+    ann.hidden=false;
+  }
+}
 }
 </script>
 <script>
