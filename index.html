@@ -263,6 +263,7 @@ p{margin:0 0 1em;max-width:68ch}a{color:var(--red)}
       <p>Elige las Horas que quieres rezar y a qué hora te avisamos. Los avisos se añaden a tu calendario y se repiten cada día: funcionan en iPhone, Android y computadora, aunque la página esté cerrada y sin internet.</p>
       <ul class="av-list" id="av-list"></ul>
       <button class="av-btn" id="av-btn" type="button">Añadir los avisos a mi calendario</button>
+      <div class="av-res" id="av-res" role="status" hidden></div>
       <p class="av-ayuda" id="av-ayuda">Se descarga el archivo <i>Liturgia de las Horas.ics</i>. En el iPhone, toca <b>Añadir todo</b>; en Android, ábrelo con tu aplicación de calendario. Para quitar los avisos, borra los eventos «Liturgia de las Horas» de tu calendario.</p>
     </div>
   </div>
@@ -295,6 +296,14 @@ p{margin:0 0 1em;max-width:68ch}a{color:var(--red)}
 .av-btn{font:600 16px "Source Sans 3",Arial,sans-serif;background:var(--red);color:#fff;border:0;border-radius:999px;min-height:46px;padding:0 22px;cursor:pointer}
 .av-btn:disabled{opacity:.5;cursor:default}
 .av-ayuda{font-size:15px;color:var(--soft);margin-top:12px}
+.av-res{margin-top:16px;background:#fff;border:1px solid var(--line);border-left:5px solid var(--gold);border-radius:6px;padding:14px 16px;font-size:16px}
+.av-res[hidden]{display:none}
+.av-res p{margin:0 0 .6em}
+.av-dl,.av-sh{font:600 15px "Source Sans 3",Arial,sans-serif;color:var(--red);background:none;border:0;padding:0;cursor:pointer;text-decoration:underline}
+.av-sh{margin-left:14px}
+.av-g{font-size:15px;color:var(--soft);margin-top:10px!important}
+.av-gl{display:flex;flex-wrap:wrap;gap:8px}
+.av-gl a{display:inline-flex;align-items:center;min-height:38px;padding:0 14px;border-radius:999px;border:1.5px solid #1a73e8;color:#1a73e8;text-decoration:none;font:600 14px "Source Sans 3",Arial,sans-serif;background:#fff}
 </style>
 <section class="band" id="principales" role="tabpanel" aria-labelledby="t-principales" hidden>
   <div class="wrap">
@@ -1484,7 +1493,7 @@ dia(TODAY);
 <!-- Avisos para cada Hora (calendario .ics) -->
 <script>
 (function(){
-  var lista=document.getElementById('av-list'),btn=document.getElementById('av-btn');if(!lista)return;
+  var lista=document.getElementById('av-list'),btn=document.getElementById('av-btn'),res=document.getElementById('av-res'),enlace=null;if(!lista)return;
   var HORAS=[['ol','Oficio de lectura','06:00',0],['lau','Laudes','07:00',1],['ter','Tercia','09:00',0],['sex','Sexta','12:00',0],['non','Nona','15:00',0],['vis','Vísperas','18:00',1],['com','Completas','21:30',1]];
   var guardado={};try{guardado=JSON.parse(localStorage.getItem('lh-avisos')||'{}')}catch(e){}
   HORAS.forEach(function(h){var g=guardado[h[0]]||{on:!!h[3],t:h[2]};
@@ -1506,9 +1515,20 @@ dia(TODAY);
     L.push('END:VCALENDAR');
     var ics=L.join('\r\n')+'\r\n';
     var ios=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
-    if(ios){location.href='data:text/calendar;charset=utf-8,'+encodeURIComponent(ics);return}
-    var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([ics],{type:'text/calendar;charset=utf-8'}));a.download='Liturgia de las Horas.ics';
-    document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},1000);
+    var app=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
+    var nombre='Liturgia de las Horas.ics',blob=new Blob([ics],{type:'text/calendar;charset=utf-8'});
+    if(enlace)URL.revokeObjectURL(enlace);enlace=URL.createObjectURL(blob);
+    // Opciones que siempre funcionan: descargar de nuevo y Google Calendar (una por Hora)
+    var g='';HORAS.forEach(function(h){var x=o[h[0]];if(!x.on)return;var t=x.t.replace(':','')+'00',fin=new Date(2000,0,1,+x.t.slice(0,2),+x.t.slice(3,5)+15),tf=p(fin.getHours())+p(fin.getMinutes())+'00';
+      g+='<a target="_blank" rel="noopener" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent(h[1]+' · Liturgia de las Horas')+'&dates='+hoy+'T'+t+'/'+hoy+'T'+tf+'&recur='+encodeURIComponent('RRULE:FREQ=DAILY')+'&details='+encodeURIComponent('Es hora de rezar '+h[1]+'. '+url)+'">'+h[1]+' ('+x.t+')</a>'});
+    res.innerHTML=(ios&&app?'<p><b>Estás usando la app de la pantalla de inicio.</b> Desde ahí el iPhone a menudo no abre archivos de calendario. Si no pasa nada, abre esta página en <b>Safari</b> y toca de nuevo el botón, o usa Google Calendar más abajo.</p>':
+        '<p><b>Listo.</b> '+(ios?'Si aparece un aviso, toca <b>Descargar</b> o <b>Permitir</b>; después abre el archivo (en Safari, en el ícono de descargas <span aria-hidden="true">⬇︎</span>) y toca <b>Añadir todo</b>.':'Abre el archivo descargado <i>'+nombre+'</i> para añadir los avisos a tu calendario.')+'</p>')+
+      '<p><a class="av-dl" href="'+enlace+'" download="'+nombre+'">Descargar el archivo otra vez</a>'+(navigator.canShare&&navigator.canShare({files:[new File([blob],nombre,{type:'text/calendar'})]})?' <button type="button" class="av-sh" id="av-sh">Compartir el archivo</button>':'')+'</p>'+
+      '<p class="av-g">¿Usas Google Calendar? Añade cada Hora con un toque:</p><div class="av-gl">'+g+'</div>';
+    res.hidden=false;
+    var sh=document.getElementById('av-sh');if(sh)sh.onclick=function(){navigator.share({files:[new File([blob],nombre,{type:'text/calendar'})],title:'Avisos de la Liturgia de las Horas'}).catch(function(){})};
+    if(!(ios&&app)){var a=document.createElement('a');a.href=enlace;a.download=nombre;document.body.appendChild(a);a.click();a.remove()}
+    res.scrollIntoView({block:'nearest',behavior:'smooth'});
   });
 })();
 </script>
