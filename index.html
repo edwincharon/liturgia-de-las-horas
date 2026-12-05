@@ -55,8 +55,8 @@ p{margin:0 0 1em;max-width:68ch}a{color:var(--red)}
 .tabs button:focus-visible{outline:2px solid var(--gold);outline-offset:-2px}
 [role=tabpanel][hidden]{display:none}
 .lead{font-size:20px;color:var(--soft);font-style:italic}
-@media(max-width:1320px){.tabs .bar{flex-direction:column;align-items:stretch;gap:0}.tabs .wrap{margin-left:0;border-top:1px solid var(--line)}.tabs button{padding:16px 11px 13px;min-height:48px}.brand{padding:10px 0}}
-@media(max-width:600px){.util .wrap{justify-content:center}}
+@media(max-width:1320px){.tabs .bar{flex-direction:column;align-items:stretch;gap:0}.tabs .wrap{margin:0;width:100%;border-top:1px solid var(--line)}.tabs button{padding:16px 11px 13px;min-height:48px}.brand{padding:10px 0}}
+@media(max-width:600px){.util .wrap{justify-content:center}.brand{padding:8px 0}.brand .wm{height:24px}.brand small{font-size:9.5px;letter-spacing:.08em}.tabs .wrap{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 32px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 32px),transparent);padding:0 14px 0 0;scroll-padding:0 28px}.tabs button{font-size:13px;padding:14px 10px 11px;min-height:44px}}
 </style>
 <nav class="tabs" aria-label="Secciones">
   <div class="bar">
@@ -852,6 +852,8 @@ p{margin:0 0 1em;max-width:68ch}a{color:var(--red)}
     if(!ids.includes(id)) id='historia';
     const hero=document.querySelector('.hero');if(hero)hero.hidden=id!=='historia';
     tabs.forEach(t=>{const on=t.getAttribute('aria-controls')===id;t.setAttribute('aria-selected',on);t.tabIndex=on?0:-1;document.getElementById(t.getAttribute('aria-controls')).hidden=!on;if(on&&focus)t.focus()});
+    const sel=tabs.find(t=>t.getAttribute('aria-controls')===id),fila=sel&&sel.parentElement;
+    if(fila&&fila.scrollWidth>fila.clientWidth)fila.scrollLeft=sel.offsetLeft-(fila.clientWidth-sel.offsetWidth)/2;
   }
   function jump(id){
     const el=document.getElementById(id),nav=document.querySelector('.tabs');
@@ -1232,7 +1234,7 @@ for(let t=DN(2026,11,29);t<=DN(2027,12,31);t++){
   if(!L.some(e=>e.r!=='m'&&e.r!=='c'))L.unshift({r:'',name:f.name,col:f.col,wk:'',gen:1});
 }
 let cur=Math.min(MAX,Math.max(MIN,now.getFullYear()*12+now.getMonth()));
-let view='m';
+let view=matchMedia('(max-width:600px)').matches?'a':'m';
 const $=id=>document.getElementById(id);
 const body=$('gc-body'),pop=$('gc-pop');
 const DOW=['dom','lun','mar','mié','jue','vie','sáb'];
