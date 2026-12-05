@@ -205,26 +205,98 @@ p{margin:0 0 1em;max-width:68ch}a{color:var(--red)}
 </style>
 <section class="band lh-band" id="liturgia" role="tabpanel" aria-labelledby="t-liturgia" hidden>
   <div class="wrap">
-    <div class="lh-top">
-      <h2>Liturgia de las Horas</h2>
-      <a href="https://liturgiadelashoras.github.io" target="_blank" rel="noopener">Abrir en una pestaña nueva ↗</a>
+    <div class="lh-ahora" id="lh-ahora">
+      <svg class="lh-sol" viewBox="0 0 48 48" aria-hidden="true"><g stroke="currentColor" stroke-width="3.4" stroke-linecap="round" fill="none"><circle cx="24" cy="24" r="9.5"/><path d="M24 4v5M24 39v5M4 24h5M39 24h5M9.9 9.9l3.5 3.5M34.6 34.6l3.5 3.5M9.9 38.1l3.5-3.5M34.6 13.4l3.5-3.5"/></g><circle cx="24" cy="24" r="3" fill="currentColor"/></svg>
+      <div class="lh-txt">
+        <p class="lh-k">Ahora</p>
+        <h2 id="lh-hora">Liturgia de las Horas</h2>
+        <p class="lh-cel" id="lh-cel" hidden></p>
+      </div>
+      <a class="lh-abrir" href="https://liturgiadelashoras.github.io" target="_blank" rel="noopener" aria-label="Abrir el sitio en una pestaña nueva">Abrir <span aria-hidden="true">↗</span></a>
     </div>
-    <iframe id="lh-frame" class="lh-frame" title="Liturgia de las Horas" data-src="https://liturgiadelashoras.github.io"></iframe>
+    <div class="lh-marco">
+      <iframe id="lh-frame" class="lh-frame" title="Liturgia de las Horas" data-src="https://liturgiadelashoras.github.io"></iframe>
+      <div class="lh-carga" id="lh-carga">
+        <svg class="lh-sol gira" viewBox="0 0 48 48" aria-hidden="true"><g stroke="currentColor" stroke-width="3.4" stroke-linecap="round" fill="none"><circle cx="24" cy="24" r="9.5"/><path d="M24 4v5M24 39v5M4 24h5M39 24h5M9.9 9.9l3.5 3.5M34.6 34.6l3.5 3.5M9.9 38.1l3.5-3.5M34.6 13.4l3.5-3.5"/></g><circle cx="24" cy="24" r="3" fill="currentColor"/></svg>
+        <p id="lh-msg">Preparando la oración…</p>
+        <a class="lh-btn" id="lh-btn" href="https://liturgiadelashoras.github.io" target="_blank" rel="noopener" hidden>Abrir el sitio</a>
+      </div>
+    </div>
   </div>
 </section>
 <style>
-.lh-band{padding-top:24px;padding-bottom:24px}
-.lh-top{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 16px;margin-bottom:12px}
-.lh-top h2{margin:0}
-.lh-top a{font:600 15px "Source Sans 3",Arial,sans-serif;color:var(--red)}
-.lh-frame{display:block;width:100%;height:calc(100vh - 210px);height:calc(100dvh - 210px);min-height:520px;border:1px solid var(--line);border-radius:8px;background:#fff}
-@media(max-width:600px){.lh-band{padding-top:16px;padding-bottom:12px}.lh-top h2{font-size:22px}.lh-frame{height:calc(100dvh - 190px);min-height:480px;border-radius:6px}}
+.lh-band{padding-top:22px;padding-bottom:24px}
+.lh-ahora{display:flex;align-items:center;gap:14px;margin-bottom:14px}
+.lh-ahora>.lh-sol{flex:none;width:46px;height:46px;color:var(--gold);background:var(--red);border-radius:50%;padding:7px}
+.lh-txt{flex:1;min-width:0}
+.lh-k{margin:0;font:700 12px/1.2 "Source Sans 3",Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--red)}
+.lh-ahora h2{margin:2px 0 0;font-size:26px;line-height:1.15}
+.lh-ahora h2 a{color:inherit;text-decoration:none}
+.lh-ahora h2 a:hover{text-decoration:underline}
+.lh-ahora h2 small{font:italic 400 18px "EB Garamond",Georgia,serif;color:var(--soft)}
+.lh-cel{margin:4px 0 0;font:16px/1.35 "Source Sans 3",Arial,sans-serif;color:var(--ink)}
+.lh-cel i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:0;border:1px solid rgba(0,0,0,.18)}
+.lh-abrir{flex:none;align-self:center;display:inline-flex;align-items:center;gap:4px;min-height:40px;padding:0 14px;border-radius:999px;border:1.5px solid var(--red);color:var(--red);text-decoration:none;font:600 14px "Source Sans 3",Arial,sans-serif}
+.lh-abrir:hover{background:var(--red);color:#fff}
+/* marco de breviario */
+.lh-marco{position:relative;background:var(--card);border:1px solid #d9c38f;border-top:6px solid var(--red);border-radius:10px;padding:8px;box-shadow:0 0 0 4px var(--card),0 0 0 5px #e6d6ad,0 10px 30px rgba(58,58,58,.10)}
+.lh-marco::before{content:"";position:absolute;top:-6px;right:28px;width:16px;height:38px;background:var(--gold);clip-path:polygon(0 0,100% 0,100% 100%,50% 78%,0 100%);z-index:2}
+.lh-frame{display:block;width:100%;height:calc(100vh - 250px);height:calc(100dvh - 250px);min-height:500px;border:0;border-radius:5px;background:#fff}
+/* pantalla de carga */
+.lh-carga{position:absolute;inset:8px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:var(--card);border-radius:5px;text-align:center;padding:20px;transition:opacity .4s}
+.lh-carga.fuera{opacity:0;pointer-events:none}
+.lh-carga[hidden]{display:none}
+.lh-carga .lh-sol{width:64px;height:64px;color:var(--gold)}
+.lh-carga .gira{animation:lh-gira 6s linear infinite}
+@keyframes lh-gira{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.lh-carga .gira{animation:none}}
+.lh-carga p{margin:0;font:italic 19px "EB Garamond",Georgia,serif;color:var(--soft);max-width:30em}
+.lh-btn{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:999px;background:var(--red);color:#fff;text-decoration:none;font:600 15px "Source Sans 3",Arial,sans-serif}
+.lh-btn[hidden]{display:none}
+/* celular: más espacio para la oración */
+@media(max-width:600px){
+  body.en-lh .ann{display:none}
+  .lh-band{padding-top:12px;padding-bottom:10px}
+  .lh-ahora{gap:10px;margin-bottom:10px}
+  .lh-ahora>.lh-sol{width:38px;height:38px;padding:6px}
+  .lh-k{font-size:10.5px}
+  .lh-ahora h2{font-size:20px}.lh-ahora h2 small{font-size:15px}
+  .lh-cel{font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .lh-abrir{min-height:36px;padding:0 11px}
+  .lh-marco{padding:4px;border-radius:8px;box-shadow:0 0 0 3px var(--card),0 0 0 4px #e6d6ad}
+  .lh-marco::before{right:18px;height:30px;width:13px}
+  .lh-carga{inset:4px}
+  .lh-frame{height:calc(100dvh - 205px);min-height:440px}
+}
 </style>
 <script>
-(function(){                       // cargar el sitio solo al abrir la pestaña
-  var sec=document.getElementById('liturgia'),fr=document.getElementById('lh-frame');
-  function cargar(){if(!sec.hidden&&!fr.src)fr.src=fr.dataset.src}
-  new MutationObserver(cargar).observe(sec,{attributes:true,attributeFilter:['hidden']});cargar();
+(function(){
+  var sec=document.getElementById('liturgia'),fr=document.getElementById('lh-frame'),carga=document.getElementById('lh-carga'),msg=document.getElementById('lh-msg'),btn=document.getElementById('lh-btn'),reloj=null;
+  // Hora del momento
+  var HORAS=[[2,'Oficio de lectura','a cualquier hora del día','#principales'],[5,'Laudes','oración de la mañana','#principales'],[9,'Tercia','media mañana','#intermedias'],[11,'Sexta','mediodía','#intermedias'],[14,'Nona','media tarde','#intermedias'],[17,'Vísperas','oración del atardecer','#principales'],[20,'Completas','antes del descanso nocturno','#principales']];
+  function horaActual(){var h=new Date().getHours(),r=HORAS[HORAS.length-1];HORAS.forEach(function(x){if(h>=x[0])r=x});if(h<2)r=HORAS[6];return r}
+  function pintar(){
+    var x=horaActual();document.getElementById('lh-hora').innerHTML='<a href="'+x[3]+'">'+x[1]+'</a> <small>· '+x[2]+'</small>';
+    var c=document.getElementById('lh-cel'),d=window.lhHoy&&window.lhHoy();
+    if(d){c.innerHTML='<i style="background:'+d.color+'"></i>'+d.name+' · '+d.rango;c.hidden=false}else c.hidden=true;
+  }
+  function ver(){requestAnimationFrame(function(){var nb=document.querySelector('nav.tabs').getBoundingClientRect().bottom,t=document.getElementById('lh-ahora').getBoundingClientRect().top;if(t<nb+4)scrollBy(0,t-nb-10)})}
+  addEventListener('load',function(){if(!sec.hidden)ver()});
+  function listo(){clearTimeout(reloj);carga.classList.add('fuera');setTimeout(function(){carga.hidden=true},450)}
+  function fallo(t){clearTimeout(reloj);carga.hidden=false;carga.classList.remove('fuera');carga.querySelector('.lh-sol').classList.remove('gira');msg.textContent=t;btn.hidden=false}
+  fr.addEventListener('load',function(){if(fr.src)listo()});
+  function cargar(){
+    document.body.classList.toggle('en-lh',!sec.hidden);
+    if(sec.hidden)return;
+    pintar();ver();
+    if(fr.src)return;
+    if(!navigator.onLine){fallo('Sin conexión a internet. Cuando vuelvas a conectarte, toca la pestaña de nuevo o abre el sitio.');addEventListener('online',function(){if(!fr.src&&!sec.hidden){carga.hidden=false;carga.classList.remove('fuera');carga.querySelector('.lh-sol').classList.add('gira');msg.textContent='Preparando la oración…';btn.hidden=true;cargar()}},{once:true});return}
+    reloj=setTimeout(function(){fallo('La oración está tardando en cargar. Puedes esperar un poco más o abrir el sitio directamente.')},15000);
+    fr.src=fr.dataset.src;
+  }
+  new MutationObserver(cargar).observe(sec,{attributes:true,attributeFilter:['hidden']});
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',cargar);else cargar();
+  setInterval(function(){if(!sec.hidden)pintar()},60000);
 })();
 </script>
 
@@ -1379,6 +1451,7 @@ function propioPR(k){
 }
 const SANTO=/^(San |Santa |Santo |Santos |Santas |Beat|Nuestra Señora)/;
 function principal(k){const L=EV[k]||[];return L.reduce((a,e,i)=>ORD[e.r]<ORD[L[a].r]?i:a,0)}
+window.lhHoy=function(){const L=EV[TODAY];if(!L)return null;const e=L[principal(TODAY)],c=COL[e.col];return{name:esc(e.name),rango:RANK[e.r],color:c[0]}};
 function dia(k){
   const box=$('gc-dia'),L=EV[k],f=INFO[k];
   if(!L||!f){box.hidden=true;return}
