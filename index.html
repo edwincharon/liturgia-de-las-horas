@@ -4,6 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Liturgia de las Horas</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#8c1526">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Liturgia">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=Source+Sans+3:wght@400;600;700&family=Roboto:wght@400;500&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
 <style>
@@ -1328,6 +1336,46 @@ render();
   cl.addEventListener('click',close);
   document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!of.hidden)close()});
 }
+</script>
+
+<!-- App instalable (PWA): aviso para instalar y funcionamiento sin conexión -->
+<style>
+.inst{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:50;width:min(520px,calc(100% - 24px));background:var(--card);border:1px solid var(--line);border-top:4px solid var(--red);border-radius:12px;box-shadow:0 8px 28px rgba(58,58,58,.22);padding:14px 16px;display:flex;gap:14px;align-items:center;font:15px/1.4 "Source Sans 3",Arial,sans-serif}
+.inst[hidden]{display:none}
+.inst img{width:46px;height:46px;border-radius:10px;flex:none}
+.inst p{margin:0;flex:1}.inst b{color:var(--red)}
+.inst button{font:600 14px "Source Sans 3",Arial,sans-serif;border:0;border-radius:8px;padding:9px 14px;cursor:pointer}
+.inst .si{background:var(--red);color:#fff}.inst .no{background:transparent;color:var(--soft);padding:9px 6px}
+.inst svg{width:16px;height:16px;vertical-align:-3px;fill:none;stroke:var(--red);stroke-width:2}
+</style>
+<div class="inst" id="inst" hidden role="dialog" aria-label="Instalar la app">
+  <img src="icons/icon-192.png" alt="">
+  <p id="inst-txt"><b>Instala la app</b><br>Ten la Liturgia de las Horas en tu pantalla de inicio, también sin conexión.</p>
+  <button class="si" id="inst-si">Instalar</button>
+  <button class="no" id="inst-no" aria-label="Cerrar">✕</button>
+</div>
+<script>
+(function(){
+  if('serviceWorker' in navigator){
+    addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+  }
+  var box=document.getElementById('inst'),si=document.getElementById('inst-si'),no=document.getElementById('inst-no'),txt=document.getElementById('inst-txt');
+  var instalada=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
+  var cerrado=false;try{cerrado=localStorage.getItem('inst-cerrado')==='1'}catch(e){}
+  if(instalada||cerrado)return;
+  no.onclick=function(){box.hidden=true;try{localStorage.setItem('inst-cerrado','1')}catch(e){}};
+  var ios=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+  if(ios){
+    txt.innerHTML='<b>Instala la app</b><br>Toca <svg viewBox="0 0 24 24"><path d="M12 3v12M7 8l5-5 5 5M5 13v7h14v-7"/></svg> <b>Compartir</b> y luego <b>«Agregar a pantalla de inicio»</b>.';
+    si.hidden=true;
+    setTimeout(function(){box.hidden=false},2500);
+    return;
+  }
+  var evento=null;
+  addEventListener('beforeinstallprompt',function(e){e.preventDefault();evento=e;box.hidden=false});
+  si.onclick=function(){if(!evento)return;evento.prompt();evento.userChoice.finally(function(){box.hidden=true;evento=null})};
+  addEventListener('appinstalled',function(){box.hidden=true});
+})();
 </script>
 </body>
 </html>
