@@ -92,6 +92,11 @@ p{margin:0 0 1em;max-width:68ch}a{color:var(--red)}
       <h1>La Liturgia de las Horas</h1>
       <p>La oración pública de la Iglesia que, a lo largo del día y de la noche, santifica el tiempo con salmos, cánticos, lecturas de la Escritura y preces. Es la oración que Cristo, unido a su Cuerpo, eleva al Padre.</p>
       <p>Toca una Hora del reloj para ir a su explicación.</p>
+      <a class="pr-card" href="#puertorico">
+        <span class="pr-ic" aria-hidden="true">PR</span>
+        <span><b>Propios de Puerto Rico</b>Las celebraciones propias de la Iglesia en Puerto Rico, con el Oficio de la Patrona listo para rezar.</span>
+        <span class="pr-go" aria-hidden="true">→</span>
+      </a>
     </div>
     <svg class="dial" viewBox="-100 10 610 425" role="img" aria-label="Reloj del día con las Horas del Oficio">
       <defs><linearGradient id="noche" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0e1636"/><stop offset="1" stop-color="#2c3d78"/></linearGradient><linearGradient id="dia" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f9c96b"/><stop offset="1" stop-color="#8fc8ec"/></linearGradient></defs>
@@ -201,6 +206,7 @@ p{margin:0 0 1em;max-width:68ch}a{color:var(--red)}
   <div class="wrap">
     <h2>Aplicaciones</h2>
     <p class="lead">Herramientas para rezar el Oficio desde el teléfono, la tableta o la computadora.</p>
+    <p class="pr-nota"><b>¿Rezas en Puerto Rico?</b> Para las celebraciones propias de la Iglesia en Puerto Rico, como la Patrona el 19 de noviembre, usa los <a href="#puertorico">Propios de Puerto Rico</a> de esta página junto con la aplicación que prefieras.</p>
     <div class="apps">
       <article class="app">
         <img class="ic" src="icons/eprex.webp" alt="Logo de ePrex" width="56" height="56" style="display:block;object-fit:cover;box-shadow:0 0 0 1px var(--line)">
@@ -252,6 +258,13 @@ p{margin:0 0 1em;max-width:68ch}a{color:var(--red)}
       <h3>Otras opciones</h3>
       <p><b>iBreviary</b> (<a href="https://www.ibreviary.com">ibreviary.com</a>): breviario, misal y rituales en varios idiomas. <b>Salterio Pro</b>: salterio completo con las Horas del día y las lecturas de la Misa según el calendario de la CEE.</p>
     </div>
+    <div class="avisos" id="avisos">
+      <h3>Avisos para cada Hora</h3>
+      <p>Elige las Horas que quieres rezar y a qué hora te avisamos. Los avisos se añaden a tu calendario y se repiten cada día: funcionan en iPhone, Android y computadora, aunque la página esté cerrada y sin internet.</p>
+      <ul class="av-list" id="av-list"></ul>
+      <button class="av-btn" id="av-btn" type="button">Añadir los avisos a mi calendario</button>
+      <p class="av-ayuda" id="av-ayuda">Se descarga el archivo <i>Liturgia de las Horas.ics</i>. En el iPhone, toca <b>Añadir todo</b>; en Android, ábrelo con tu aplicación de calendario. Para quitar los avisos, borra los eventos «Liturgia de las Horas» de tu calendario.</p>
+    </div>
   </div>
 </section>
 
@@ -263,6 +276,25 @@ p{margin:0 0 1em;max-width:68ch}a{color:var(--red)}
 .steps li{counter-increment:s;padding:6px 0 6px 2.4em;position:relative;border-bottom:1px dotted var(--line)}
 .steps li::before{content:counter(s);position:absolute;left:0;top:6px;width:1.7em;height:1.7em;border-radius:50%;background:var(--red);color:var(--bg);font:600 14px/1.7em Cinzel,serif;text-align:center}
 .note{margin-top:32px;max-width:860px;background:var(--card);border-left:6px solid var(--red);padding:20px 24px;border-radius:4px}
+/* Propios de Puerto Rico destacados */
+.pr-card{display:flex;align-items:center;gap:14px;margin-top:22px;max-width:520px;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--gold);border-radius:8px;padding:14px 16px;text-decoration:none;color:var(--ink);font:16px/1.4 "Source Sans 3",Arial,sans-serif;transition:box-shadow .2s}
+.pr-card:hover{box-shadow:0 4px 16px rgba(58,58,58,.12)}
+.pr-card b{display:block;font:600 17px/1.2 Cinzel,serif;color:var(--red);margin-bottom:3px}
+.pr-ic{flex:none;width:44px;height:44px;border-radius:50%;background:var(--red);color:#f2c96a;display:grid;place-items:center;font:600 15px Cinzel,serif}
+.pr-go{margin-left:auto;color:var(--red);font-size:22px;flex:none}
+.pr-nota{max-width:860px;background:var(--card);border-left:5px solid var(--gold);padding:12px 16px;border-radius:4px;font-size:17px}
+/* Avisos */
+.avisos{margin-top:36px;max-width:860px;background:var(--card);border:1px solid var(--line);border-top:4px solid var(--red);border-radius:6px;padding:22px 24px}
+.avisos h3{color:var(--red)}
+.av-list{list-style:none;margin:14px 0 18px;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:8px 18px}
+.av-list li{display:flex;align-items:center;gap:10px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:#fff}
+.av-list label{flex:1;display:flex;align-items:center;gap:10px;cursor:pointer;font-size:17px}
+.av-list input[type=checkbox]{width:20px;height:20px;accent-color:var(--red)}
+.av-list input[type=time]{font:16px "Source Sans 3",Arial,sans-serif;border:1px solid var(--line);border-radius:6px;padding:6px 8px;background:var(--bg);color:var(--ink)}
+.av-list input[type=time]:disabled{opacity:.45}
+.av-btn{font:600 16px "Source Sans 3",Arial,sans-serif;background:var(--red);color:#fff;border:0;border-radius:999px;min-height:46px;padding:0 22px;cursor:pointer}
+.av-btn:disabled{opacity:.5;cursor:default}
+.av-ayuda{font-size:15px;color:var(--soft);margin-top:12px}
 </style>
 <section class="band" id="principales" role="tabpanel" aria-labelledby="t-principales" hidden>
   <div class="wrap">
@@ -357,6 +389,13 @@ p{margin:0 0 1em;max-width:68ch}a{color:var(--red)}
 .of-head h2{font-size:clamp(17px,2.6vw,22px);color:#fff;margin:0;flex:1}
 .of-x{width:44px;height:44px;border-radius:50%;border:1.5px solid rgba(255,255,255,.6);background:none;color:#fff;font-size:24px;line-height:1;cursor:pointer;flex:none}
 .of-x:hover{background:rgba(255,255,255,.12)}
+.of-au{display:inline-flex;align-items:center;gap:6px;height:44px;padding:0 14px;border-radius:999px;border:1.5px solid rgba(255,255,255,.6);background:none;color:#fff;font:600 14px "Source Sans 3",Arial,sans-serif;cursor:pointer;flex:none}
+.of-au[hidden]{display:none}
+.of-au svg{width:18px;height:18px;fill:currentColor}
+.of-au:hover,.of-au[aria-pressed=true]{background:#f2c96a;border-color:#f2c96a;color:#3a1010}
+.of-body .leyendo{background:#f6e7c4;box-shadow:0 0 0 6px #f6e7c4;border-radius:2px}
+.of-pod{display:inline-block;margin:0 0 8px;font:600 15px "Source Sans 3",Arial,sans-serif}
+@media(max-width:600px){.of-au span{display:none}.of-au{width:44px;padding:0;justify-content:center}}
 .of-nav{display:flex;gap:6px;overflow-x:auto;max-width:820px;margin:0 auto;padding:4px max(4vw,16px) 12px;scrollbar-width:none}
 .of-nav a{flex:none;display:inline-flex;align-items:center;min-height:38px;padding:0 14px;border-radius:999px;border:1px solid rgba(255,255,255,.5);color:#fff;text-decoration:none;font:600 13px/1 Cinzel,serif;white-space:nowrap}
 .of-nav a:hover,.of-nav a:focus-visible{background:#f2c96a;border-color:#f2c96a;color:#3a1010;outline:0}
@@ -393,12 +432,13 @@ p{margin:0 0 1em;max-width:68ch}a{color:var(--red)}
     </ol>
     <div class="of" id="of" role="dialog" aria-modal="true" aria-labelledby="of-t" hidden>
       <div class="of-top">
-        <div class="of-head"><h2 id="of-t">Santa María, Madre de la Divina Providencia</h2><button class="of-x" id="ofclose" aria-label="Cerrar el Oficio">×</button></div>
+        <div class="of-head"><h2 id="of-t">Santa María, Madre de la Divina Providencia</h2><button class="of-au" id="of-au" type="button" hidden aria-label="Escuchar el Oficio"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="of-au-i" d="M8 5v14l11-7z"/></svg><span id="of-au-t">Escuchar</span></button><button class="of-x" id="ofclose" aria-label="Cerrar el Oficio">×</button></div>
         <p class="of-nav" id="of-sub" style="color:#f6e3e5;font:italic 17px 'EB Garamond',serif;margin:0 auto"></p>
       </div>
       <div class="of-body">
         <p class="rb" style="font-style:normal;font-weight:600">19 de noviembre · Patrona de Puerto Rico · Solemnidad</p>
         <p class="of-intro">Texto tomado de <i>Liturgia de las Horas. Propios de Puerto Rico</i>, pp. 85–104.</p>
+        <a class="of-pod" href="https://open.spotify.com/search/Liturgia%20de%20las%20Horas/podcasts">🎧 Escúchalo también en el podcast Liturgia de las Horas ↗</a>
 
         <h3 id="of-1v">I Vísperas</h3>
         <h4>Himno</h4>
@@ -695,6 +735,11 @@ p{margin:0 0 1em;max-width:68ch}a{color:var(--red)}
 .gc-dia dl{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:4px 14px;margin:0;font-size:16px;line-height:1.4}
 .gc-dia dt{font:600 13px/1.5 "Source Sans 3",Arial,sans-serif;color:var(--red);padding-top:1px}
 .gc-dia dd{margin:0}
+.gc-dia .prp{background:var(--red)!important;color:#f2c96a!important}
+.gc-dia .ln{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.gc-dia .ln a{display:inline-flex;align-items:center;min-height:38px;padding:0 14px;border-radius:999px;border:1.5px solid var(--red);color:var(--red);text-decoration:none;font:600 14px "Source Sans 3",Arial,sans-serif;background:#fff}
+.gc-dia .ln a.pri{background:var(--red);color:#fff}
+.gc-dia .av{font-size:14px;color:var(--soft);margin:8px 0 0;font-style:italic}
 .gc-dia .vh{margin:10px 0 0;font:600 13px "Source Sans 3",Arial,sans-serif;background:none;border:0;padding:0;color:var(--red);cursor:pointer;text-decoration:underline}
 @media(max-width:600px){.gc-dia{padding:14px}.gc-dia h4{font-size:19px}.gc-dia dl{grid-template-columns:minmax(0,1fr);gap:0}.gc-dia dd{margin-bottom:6px}}
 .gc-pop .row{display:grid;grid-template-columns:28px minmax(0,1fr);gap:14px;align-items:start;margin-top:10px}
@@ -1284,6 +1329,20 @@ function render(){
   }
 }
 const ORD={S:0,F:1,D:2,M:3,'':4,m:5,c:6};
+const MESES=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+function propioPR(k){
+  const [y,m,d]=k.split('-').map(Number);let hit=null;
+  document.querySelectorAll('#puertorico .pr>li').forEach(li=>{
+    const dd=li.querySelector('.d');if(!dd||hit)return;const t=dd.textContent.replace(/\s+/g,' ').trim().toLowerCase();
+    const h3=li.querySelector('h3');const name=h3?h3.textContent.trim():'';
+    let ok=false;
+    if(/jueves/.test(t)&&/noviembre/.test(t)){if(m===11){const f=new Date(y,10,1),th=1+((4-f.getDay()+7)%7)+21;ok=d===th}}
+    else{const mm=t.match(/(\d+)\s*([a-zá-ú]+)/);ok=!!mm&&+mm[1]===d&&MESES.indexOf(mm[2])===m-1}
+    if(ok)hit=name;
+  });
+  return hit;
+}
+const SANTO=/^(San |Santa |Santo |Santos |Santas |Beat|Nuestra Señora)/;
 function principal(k){const L=EV[k]||[];return L.reduce((a,e,i)=>ORD[e.r]<ORD[L[a].r]?i:a,0)}
 function dia(k){
   const box=$('gc-dia'),L=EV[k],f=INFO[k];
@@ -1293,16 +1352,23 @@ function dia(k){
   const lec=f.dw===0?'Dominical, ciclo '+f.ci:f.t==='Tiempo Ordinario'?'Ferial, año '+f.an+' (domingos: ciclo '+f.ci+')':'Ferial propio del tiempo (domingos: ciclo '+f.ci+')';
   const sal=(e.r==='S'||e.r==='F')?'Salmodia propia de la celebración (semana '+f.ps+')':'Semana '+f.ps;
   const otras=L.filter(x=>x!==e);
+  const pr=propioPR(k);
+  const santo=(L.find(x=>!x.gen&&x.r!=='D'&&SANTO.test(x.name))||{}).name;
+  const vn='https://www.vaticannews.va/es/';
   box.style.setProperty('--c',c[0]==='#fdf3d6'?'#d9b75a':c[0]);
   box.innerHTML='<p class="ki">'+(k===TODAY?'Hoy se celebra':'Se celebra')+'</p><p class="fe">'+fecha.charAt(0).toUpperCase()+fecha.slice(1)+'</p>'+
     '<h4>'+esc(e.name)+'</h4>'+
-    '<div class="tg"><span>'+RANK[e.r]+'</span><span class="co" style="--c:'+c[0]+';--t:'+c[1]+'">Color '+c[2].toLowerCase()+'</span></div>'+
+    '<div class="tg">'+(pr?'<span class="prp">Propio de Puerto Rico</span>':'')+'<span>'+RANK[e.r]+'</span><span class="co" style="--c:'+c[0]+';--t:'+c[1]+'">Color '+c[2].toLowerCase()+'</span></div>'+
     '<dl><dt>Tiempo</dt><dd>'+f.t+(f.w?', semana '+ROM(f.w):'')+'</dd>'+
     '<dt>Salterio</dt><dd>'+sal+'</dd>'+
     '<dt>Liturgia de las Horas</dt><dd>Tomo '+f.tomo+'</dd>'+
     '<dt>Leccionario</dt><dd>'+lec+'</dd>'+
     (otras.length?'<dt>También</dt><dd>'+otras.map(x=>esc(x.name)+' <i>('+RANK[x.r].toLowerCase()+')</i>').join('; ')+'</dd>':'')+
-    '</dl>'+(k===TODAY?'':'<button class="vh" type="button" id="gc-dia-hoy">Volver a hoy</button>');
+    (pr&&pr!==e.name?'<dt>Puerto Rico</dt><dd>'+esc(pr)+'</dd>':'')+
+    (santo&&santo!==e.name&&!otras.some(x=>x.name===santo)?'<dt>Santo del día</dt><dd>'+esc(santo)+'</dd>':'')+
+    '</dl>'+
+    '<div class="ln"><a class="pri" href="'+vn+'evangelio-de-hoy/'+p[0]+'/'+p[1]+'/'+p[2]+'.html">Evangelio del día ↗</a><a href="'+vn+'santos/'+p[1]+'/'+p[2]+'.html">Santoral del día ↗</a>'+(pr?'<a href="#puertorico">Ver en Propios de Puerto Rico →</a>':'')+'</div>'+
+    (pr?'<p class="av">En las celebraciones propias de Puerto Rico, las lecturas pueden ser distintas de las del calendario general.</p>':'')+(k===TODAY?'':'<button class="vh" type="button" id="gc-dia-hoy">Volver a hoy</button>');
   box.hidden=false;
   const h=$('gc-dia-hoy');if(h)h.onclick=()=>{cur=Math.min(MAX,Math.max(MIN,now.getFullYear()*12+now.getMonth()));render();dia(TODAY)};
 }
@@ -1377,6 +1443,74 @@ dia(TODAY);
   cl.addEventListener('click',close);
   document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!of.hidden)close()});
 }
+</script>
+
+
+<!-- Lectura en voz alta del Oficio -->
+<script>
+(function(){
+  var btn=document.getElementById('of-au'),of=document.getElementById('of'),ic=document.getElementById('of-au-i'),tx=document.getElementById('of-au-t');
+  if(!btn||!('speechSynthesis' in window)||!window.SpeechSynthesisUtterance)return;
+  var syn=window.speechSynthesis,cola=[],pos=0,estado='parado',voz=null,actual=null;
+  function elegirVoz(){var v=syn.getVoices().filter(function(x){return/^es/i.test(x.lang)});
+    var pref=['es-US','es-PR','es-MX','es-419','es-ES'];for(var i=0;i<pref.length;i++){var f=v.find(function(x){return x.lang.replace('_','-')===pref[i]});if(f)return f}return v[0]||null}
+  voz=elegirVoz();if(syn.onvoiceschanged!==undefined)syn.onvoiceschanged=function(){voz=elegirVoz()};
+  btn.hidden=false;
+  function pinta(){var p=estado==='leyendo';btn.setAttribute('aria-pressed',p);ic.setAttribute('d',p?'M7 5h4v14H7zM13 5h4v14h-4z':'M8 5v14l11-7z');
+    tx.textContent=p?'Pausar':estado==='pausa'?'Seguir':'Escuchar';btn.setAttribute('aria-label',p?'Pausar la lectura':'Escuchar el Oficio')}
+  function limpiar(t){return t.replace(/\bAnt\.\s*/g,'Antífona. ').replace(/\bV\.\s/g,'').replace(/\bR\.\s/g,'').replace(/[℣℟†*]/g,'').replace(/\s+/g,' ').trim()}
+  function bloques(){var out=[];of.querySelector('.of-body').querySelectorAll('h3,h4,p').forEach(function(el){
+    if(el.closest('[hidden]')||el.classList.contains('of-pod')||el.classList.contains('of-intro'))return;var t=limpiar(el.innerText||'');if(t)out.push({el:el,t:t})});return out}
+  function marcar(el){if(actual)actual.classList.remove('leyendo');actual=el;if(el){el.classList.add('leyendo');el.scrollIntoView({block:'center',behavior:'smooth'})}}
+  function siguiente(){
+    if(estado!=='leyendo')return;
+    if(pos>=cola.length){parar();return}
+    var b=cola[pos],u=new SpeechSynthesisUtterance(b.t);u.lang=voz?voz.lang:'es-US';if(voz)u.voice=voz;u.rate=.95;
+    u.onend=function(){if(estado==='leyendo'){pos++;siguiente()}};
+    u.onerror=function(){if(estado==='leyendo'){pos++;siguiente()}};
+    marcar(b.el);syn.speak(u);
+  }
+  function parar(){estado='parado';syn.cancel();marcar(null);pos=0;pinta()}
+  btn.addEventListener('click',function(){
+    if(estado==='leyendo'){estado='pausa';syn.cancel();pinta();return}          // pausa: se retoma en el mismo párrafo
+    if(estado==='parado'){cola=bloques();pos=0}
+    estado='leyendo';pinta();syn.cancel();siguiente();
+  });
+  new MutationObserver(function(){if(of.hidden&&estado!=='parado')parar()}).observe(of,{attributes:true,attributeFilter:['hidden']});
+  document.querySelectorAll('.ofbtn[data-h]').forEach(function(b){b.addEventListener('click',function(){if(estado!=='parado')parar()})});
+})();
+</script>
+
+<!-- Avisos para cada Hora (calendario .ics) -->
+<script>
+(function(){
+  var lista=document.getElementById('av-list'),btn=document.getElementById('av-btn');if(!lista)return;
+  var HORAS=[['ol','Oficio de lectura','06:00',0],['lau','Laudes','07:00',1],['ter','Tercia','09:00',0],['sex','Sexta','12:00',0],['non','Nona','15:00',0],['vis','Vísperas','18:00',1],['com','Completas','21:30',1]];
+  var guardado={};try{guardado=JSON.parse(localStorage.getItem('lh-avisos')||'{}')}catch(e){}
+  HORAS.forEach(function(h){var g=guardado[h[0]]||{on:!!h[3],t:h[2]};
+    var li=document.createElement('li');
+    li.innerHTML='<label><input type="checkbox" data-id="'+h[0]+'"'+(g.on?' checked':'')+'> '+h[1]+'</label><input type="time" data-t="'+h[0]+'" value="'+g.t+'" aria-label="Hora del aviso de '+h[1]+'"'+(g.on?'':' disabled')+'>';
+    lista.appendChild(li)});
+  function leer(){var o={};HORAS.forEach(function(h){o[h[0]]={on:lista.querySelector('[data-id='+h[0]+']').checked,t:lista.querySelector('[data-t='+h[0]+']').value||h[2]}});return o}
+  function act(){var o=leer();HORAS.forEach(function(h){lista.querySelector('[data-t='+h[0]+']').disabled=!o[h[0]].on});
+    btn.disabled=!HORAS.some(function(h){return o[h[0]].on});try{localStorage.setItem('lh-avisos',JSON.stringify(o))}catch(e){}}
+  lista.addEventListener('change',act);act();
+  btn.addEventListener('click',function(){
+    var o=leer(),d=new Date(),p=function(n){return String(n).padStart(2,'0')},hoy=d.getFullYear()+p(d.getMonth()+1)+p(d.getDate());
+    var url=location.href.split('#')[0],sello=new Date().toISOString().replace(/[-:]/g,'').replace(/\.\d+/,'');
+    var L=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Liturgia de las Horas Podcast//Avisos//ES','CALSCALE:GREGORIAN','METHOD:PUBLISH','X-WR-CALNAME:Liturgia de las Horas'];
+    HORAS.forEach(function(h){var x=o[h[0]];if(!x.on)return;var t=x.t.replace(':','')+'00';
+      L.push('BEGIN:VEVENT','UID:lh-'+h[0]+'@liturgiadelashoras','DTSTAMP:'+sello,'DTSTART:'+hoy+'T'+t,'DURATION:PT15M','RRULE:FREQ=DAILY',
+        'SUMMARY:'+h[1]+' · Liturgia de las Horas','DESCRIPTION:Es hora de rezar '+h[1]+'. '+url,'URL:'+url,'TRANSP:TRANSPARENT',
+        'BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+h[1],'TRIGGER:PT0M','END:VALARM','END:VEVENT')});
+    L.push('END:VCALENDAR');
+    var ics=L.join('\r\n')+'\r\n';
+    var ios=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+    if(ios){location.href='data:text/calendar;charset=utf-8,'+encodeURIComponent(ics);return}
+    var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([ics],{type:'text/calendar;charset=utf-8'}));a.download='Liturgia de las Horas.ics';
+    document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},1000);
+  });
+})();
 </script>
 
 <!-- Actualización automática cada 15 minutos -->
