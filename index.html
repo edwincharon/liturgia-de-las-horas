@@ -63,6 +63,7 @@ p{margin:0 0 1em;max-width:68ch}a{color:var(--red)}
     <a class="brand" href="#historia"><span><img class="wm" src="icons/wordmark.webp" alt="Liturgia de las Horas" width="236" height="30"><small>La oración oficial de la Iglesia católica</small></span></a>
     <div class="wrap" role="tablist">
       <button role="tab" id="t-historia" aria-controls="historia" aria-selected="true">Historia</button>
+      <button role="tab" id="t-liturgia" aria-controls="liturgia" aria-selected="false">Liturgia de las Horas</button>
       <button role="tab" id="t-aplicaciones" aria-controls="aplicaciones" aria-selected="false">Aplicaciones</button>
       <button role="tab" id="t-principales" aria-controls="principales" aria-selected="false">Horas principales</button>
       <button role="tab" id="t-intermedias" aria-controls="intermedias" aria-selected="false">Horas intermedias</button>
@@ -202,6 +203,31 @@ p{margin:0 0 1em;max-width:68ch}a{color:var(--red)}
 .links a:first-child{background:var(--red);color:var(--bg)}
 .more{margin-top:32px;max-width:860px}
 </style>
+<section class="band lh-band" id="liturgia" role="tabpanel" aria-labelledby="t-liturgia" hidden>
+  <div class="wrap">
+    <div class="lh-top">
+      <h2>Liturgia de las Horas</h2>
+      <a href="https://liturgiadelashoras.github.io" target="_blank" rel="noopener">Abrir en una pestaña nueva ↗</a>
+    </div>
+    <iframe id="lh-frame" class="lh-frame" title="Liturgia de las Horas" data-src="https://liturgiadelashoras.github.io"></iframe>
+  </div>
+</section>
+<style>
+.lh-band{padding-top:24px;padding-bottom:24px}
+.lh-top{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 16px;margin-bottom:12px}
+.lh-top h2{margin:0}
+.lh-top a{font:600 15px "Source Sans 3",Arial,sans-serif;color:var(--red)}
+.lh-frame{display:block;width:100%;height:calc(100vh - 210px);height:calc(100dvh - 210px);min-height:520px;border:1px solid var(--line);border-radius:8px;background:#fff}
+@media(max-width:600px){.lh-band{padding-top:16px;padding-bottom:12px}.lh-top h2{font-size:22px}.lh-frame{height:calc(100dvh - 190px);min-height:480px;border-radius:6px}}
+</style>
+<script>
+(function(){                       // cargar el sitio solo al abrir la pestaña
+  var sec=document.getElementById('liturgia'),fr=document.getElementById('lh-frame');
+  function cargar(){if(!sec.hidden&&!fr.src)fr.src=fr.dataset.src}
+  new MutationObserver(cargar).observe(sec,{attributes:true,attributeFilter:['hidden']});cargar();
+})();
+</script>
+
 <section class="band" id="aplicaciones" role="tabpanel" aria-labelledby="t-aplicaciones" hidden>
   <div class="wrap">
     <h2>Aplicaciones</h2>
