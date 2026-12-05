@@ -1379,6 +1379,33 @@ dia(TODAY);
 }
 </script>
 
+<!-- Actualización automática cada 15 minutos -->
+<script>
+(function(){
+  if(window.self!==window.top)return;            // no dentro de "Ver en celular"
+  var CADA=15*60*1000, base=null, ultima=Date.now(), dia=new Date().toDateString();
+  // Volver a la misma posición después de recargar
+  try{var y=sessionStorage.getItem('lh-scroll');if(y!==null){sessionStorage.removeItem('lh-scroll');addEventListener('load',function(){scrollTo(0,+y)})}}catch(e){}
+  function huella(t){var h=0;for(var i=0;i<t.length;i++)h=(h*31+t.charCodeAt(i))|0;return t.length+':'+h}
+  function leer(){return fetch(location.pathname,{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.text()}).then(huella)}
+  function recargar(){
+    var of=document.getElementById('of');
+    if(of&&!of.hidden){setTimeout(recargar,60000);return}   // no interrumpir un oficio abierto
+    try{sessionStorage.setItem('lh-scroll',scrollY)}catch(e){}
+    location.reload();
+  }
+  function revisar(){
+    ultima=Date.now();
+    if(new Date().toDateString()!==dia){recargar();return}  // cambió el día: actualizar "Hoy se celebra"
+    leer().then(function(h){if(base===null)base=h;else if(h!==base)recargar()}).catch(function(){});
+  }
+  leer().then(function(h){base=h}).catch(function(){});
+  setInterval(revisar,CADA);
+  // En el celular los temporizadores se pausan: revisar al volver a la página
+  document.addEventListener('visibilitychange',function(){if(!document.hidden&&Date.now()-ultima>=CADA)revisar()});
+})();
+</script>
+
 <!-- App instalable (PWA): aviso para instalar y funcionamiento sin conexión -->
 <style>
 .inst{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:50;width:min(520px,calc(100% - 24px));background:var(--card);border:1px solid var(--line);border-top:4px solid var(--red);border-radius:12px;box-shadow:0 8px 28px rgba(58,58,58,.22);padding:14px 16px;display:flex;gap:14px;align-items:center;font:15px/1.4 "Source Sans 3",Arial,sans-serif}
