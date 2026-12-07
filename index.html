@@ -85,6 +85,7 @@ p{margin:0 0 1em;max-width:68ch}a{color:var(--red)}
 .dial .t{font-size:15px;fill:var(--red)}
 .dial .in{fill:#fff}.dial .in.t{fill:#f2c96a}
 .dial a:hover circle,.dial a:focus circle{stroke:var(--ink);stroke-width:3}
+@media(max-width:600px){.dial{max-height:none}.dial text{font-size:24px}.dial .t{font-size:20px;transform:translateY(6px)}.dial text[font-weight]{font-size:26px}}
 @media(max-width:760px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
 </style>
 <header class="band hero">
@@ -984,8 +985,11 @@ p{margin:0 0 1em;max-width:68ch}a{color:var(--red)}
 .mv-btn:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 .mv{position:fixed;inset:0;z-index:60;background:rgba(40,12,16,.78);display:grid;place-items:center;padding:16px}
 .mv[hidden]{display:none}
-.mv-ph{width:min(390px,calc((100vh - 80px)*.462));aspect-ratio:390/844;background:#151515;border-radius:46px;padding:12px;box-shadow:0 24px 60px rgba(0,0,0,.5),inset 0 0 0 2px #333}
-.mv-ph iframe{display:block;width:100%;height:100%;border:0;border-radius:34px;background:var(--bg)}
+.mv{--k:1}
+.mv-ph{background:#151515;border-radius:calc(46px*var(--k) + 6px);padding:calc(12px*var(--k) + 2px);box-shadow:0 24px 60px rgba(0,0,0,.5),inset 0 0 0 2px #333}
+/* La página se dibuja a tamaño real de iPhone (390×844) y se reduce para caber en la pantalla */
+.mv-sc{position:relative;overflow:hidden;width:calc(390px*var(--k));height:calc(844px*var(--k));border-radius:calc(34px*var(--k));background:var(--bg)}
+.mv-ph iframe{display:block;width:390px;height:844px;border:0;background:var(--bg);transform:scale(var(--k));transform-origin:0 0}
 .mv-cap{color:#f6e3e5;font:600 14px/1.3 "Source Sans 3",Arial,sans-serif;text-align:center;margin:12px 0 0;max-width:none}
 .mv-x{position:absolute;top:16px;right:16px}
 @media(max-width:700px){.mv-btn{display:none}}
@@ -993,7 +997,7 @@ p{margin:0 0 1em;max-width:68ch}a{color:var(--red)}
 <button class="mv-btn" id="mvopen" aria-haspopup="dialog"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18h2"/></svg><span>Ver en celular</span></button>
 <div class="mv" id="mv" role="dialog" aria-modal="true" aria-label="Vista en celular" hidden>
   <button class="of-x mv-x" id="mvclose" aria-label="Cerrar la vista en celular">×</button>
-  <div><div class="mv-ph"><iframe id="mvfr" title="La página vista en un celular"></iframe></div><p class="mv-cap">Así se ve la página en un celular</p></div>
+  <div><div class="mv-ph"><div class="mv-sc"><iframe id="mvfr" title="La página vista en un celular"></iframe></div></div><p class="mv-cap">Así se ve la página en un celular</p></div>
 </div>
 <script>
 {
@@ -1002,7 +1006,9 @@ p{margin:0 0 1em;max-width:68ch}a{color:var(--red)}
   if(inside){b.remove();mv.remove()}
   else{
     const close=()=>{mv.hidden=true;document.body.style.overflow='';b.focus()};
-    b.addEventListener('click',()=>{if(!fr.getAttribute('src'))fr.src='index.html'+location.hash;mv.hidden=false;document.body.style.overflow='hidden';x.focus()});
+    const ajustar=()=>{const k=Math.min(1,(innerHeight-96)/844,(innerWidth-48)/390);mv.style.setProperty('--k',Math.max(.4,k).toFixed(4))};
+    addEventListener('resize',()=>{if(!mv.hidden)ajustar()});
+    b.addEventListener('click',()=>{ajustar();if(!fr.getAttribute('src'))fr.src='index.html'+location.hash;mv.hidden=false;document.body.style.overflow='hidden';x.focus()});
     x.addEventListener('click',close);
     mv.addEventListener('click',e=>{if(e.target===mv)close()});
     document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!mv.hidden)close()});
@@ -1041,6 +1047,7 @@ p{margin:0 0 1em;max-width:68ch}a{color:var(--red)}
     });
   });
   document.querySelectorAll('.dial a').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();go(a.getAttribute('href').slice(1))}));
+  {const d=document.querySelector('.dial'),mq=matchMedia('(max-width:600px)'),vb=()=>d&&d.setAttribute('viewBox',mq.matches?'-135 2 680 440':'-100 10 610 425');vb();mq.addEventListener('change',vb);}
   window.addEventListener('hashchange',()=>{const id=location.hash.slice(1);show(id);if(ids.includes(id))requestAnimationFrame(()=>jump(id))});
   show(location.hash.slice(1));
 }
@@ -1683,7 +1690,7 @@ dia(TODAY);
   var box=document.getElementById('inst'),si=document.getElementById('inst-si'),no=document.getElementById('inst-no'),txt=document.getElementById('inst-txt');
   var instalada=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
   var cerrado=false;try{cerrado=localStorage.getItem('inst-cerrado')==='1'}catch(e){}
-  if(instalada||cerrado)return;
+  if(instalada||cerrado||window.self!==window.top)return;
   no.onclick=function(){box.hidden=true;try{localStorage.setItem('inst-cerrado','1')}catch(e){}};
   var ios=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
   if(ios){
